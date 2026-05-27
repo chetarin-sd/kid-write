@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฝึกเขียนเล่น - แบบฝึกหัดคัดลายมือ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar no-print">
+            <header>
+                <h1>✍️ ฝึกเขียนเล่น</h1>
+                <p>สร้างแบบฝึกหัดคัดลายมือง่ายๆ</p>
+            </header>
+            
+            <div class="control-group">
+                <label for="template-select">หมวดหมู่แบบฝึกหัด:</label>
+                <select id="template-select">
+                    <option value="custom">✍️ พิมพ์ข้อความเอง (ชื่อ)</option>
+                    <option value="thai-alpha">🇹🇭 พยัญชนะไทย (ก-ฮ)</option>
+                    <option value="eng-alpha">🇬🇧 ตัวอักษรภาษาอังกฤษ (A-Z)</option>
+                    <option value="num-thai">🔢 ตัวเลขไทย (๐-๙)</option>
+                    <option value="num-arabic">🔢 ตัวเลขอารบิก (0-9)</option>
+                    <option value="days">📅 วันในสัปดาห์</option>
+                    <option value="months">🗓️ เดือนในหนึ่งปี</option>
+                </select>
+            </div>
+
+            <div class="control-group" id="custom-text-group">
+                <label for="custom-input">พิมพ์ข้อความที่ต้องการ:</label>
+                <textarea id="custom-input" rows="3" placeholder="เช่น ด.ช. ใจดี รักเรียน"></textarea>
+            </div>
+
+            <div class="control-group">
+                <label for="mode-select">ระดับความยาก:</label>
+                <select id="mode-select">
+                    <option value="full">ง่าย: มีเส้นประเต็มบรรทัด</option>
+                    <option value="copy">ท้าทาย: มีเส้นประคำแรก (ฝึกเขียนเองด้านหลัง)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="lines-toggle" class="checkbox-label">
+                    <input type="checkbox" id="lines-toggle" checked>
+                    แสดงเส้นบรรทัด
+                </label>
+            </div>
+            
+            <div class="control-group">
+                <label for="font-size">ขนาดตัวอักษร: <span id="font-size-val">60</span>px</label>
+                <input type="range" id="font-size" min="40" max="100" value="60">
+            </div>
+
+            <button id="print-btn" class="primary-btn">🖨️ พิมพ์แบบฝึกหัด (A4)</button>
+        </aside>
+
+        <!-- Main A4 Preview -->
+        <main class="preview-area">
+            <div class="a4-paper" id="a4-page">
+                <!-- Header (Name, Class, Date) -->
+                <div class="page-header">
+                    <div class="header-field">ชื่อ-นามสกุล ..........................................................................</div>
+                    <div class="header-field">ชั้น ........................</div>
+                    <div class="header-field">วันที่ ........................</div>
+                </div>
+                
+                <!-- Content Area where tracing lines will be generated -->
+                <div class="page-content" id="page-content">
+                    <!-- Lines will be injected here via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
